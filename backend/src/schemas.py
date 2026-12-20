@@ -20,5 +20,3 @@ class TodoUpdate(BaseModel):
     description: str
     status: int
 
-class TodoDelete(BaseModel):
-    id: int
