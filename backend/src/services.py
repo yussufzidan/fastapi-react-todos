@@ -54,7 +54,7 @@ def update_todo(payload: TodoUpdate) -> Todo:
 
 def delete_todo(todo_id: int) -> bool:
     query: str = """
-    DELECT FROM todos WHERE id = %s;
+    DELET FROM todos WHERE id = %s;
     """
     with connect_db() as conn:
         with conn.cursor() as cur:
