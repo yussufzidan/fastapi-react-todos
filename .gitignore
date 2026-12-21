@@ -2,6 +2,7 @@
 .venv/
 .python-version
 .mypy_cache
+*swp
 __pycache__/
 node_modules/
 dist/
