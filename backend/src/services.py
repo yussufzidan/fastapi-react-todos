@@ -19,7 +19,7 @@ def _row_to_todo(raw: Tuple[int, datetime, str, str, int]) -> Todo:
       status=todo_status
     )
 
-def create_todo(payload: TodoCreate) -> Todo:
+def _create_todo(payload: TodoCreate) -> Todo:
     query: str = """
     INSERT INTO todos (title, description) 
     VALUES (%s, %s)
@@ -36,7 +36,7 @@ def create_todo(payload: TodoCreate) -> Todo:
         # ... db_connection.commit() <---
     return _row_to_todo(row)
 
-def update_todo(payload: TodoUpdate) -> Todo:
+def _update_todo(payload: TodoUpdate) -> Todo:
     query: str = """
     UPDATE todos SET
       title = %s,
@@ -52,7 +52,7 @@ def update_todo(payload: TodoUpdate) -> Todo:
     
     return _row_to_todo(row)
 
-def delete_todo(todo_id: int) -> bool:
+def _delete_todo(todo_id: int) -> bool:
     query: str = """
     DELETE FROM todos WHERE id = %s;
     """
@@ -65,7 +65,7 @@ def delete_todo(todo_id: int) -> bool:
 
     return deleted 
 
-def get_todos() -> Todos:
+def _get_todos() -> Todos:
     query: str = """
     SElECT 
      id, 
