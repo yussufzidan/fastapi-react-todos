@@ -18,6 +18,7 @@ class TodoCreate(BaseModel):
     description: str
 
 class TodoUpdate(BaseModel):
+    id: int
     title: str
     description: str
     status: int
